@@ -29,7 +29,14 @@ const STAGE_LABELS = { ordered:'Order Placed', processing:'Processing', shipped:
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
 function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function fmt(n){ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n); }
+function fmt(n){
+  return new Intl.NumberFormat('en-IN',{
+    style:'currency',
+    currency:'INR',
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }).format(n);
+}
 function catSlug(c){ return c.replace(/[^a-zA-Z0-9]/g,''); }
 
 let adminKey = '';

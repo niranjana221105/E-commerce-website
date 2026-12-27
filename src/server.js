@@ -1,7 +1,7 @@
 /**
  * Express Server Entry Point
  */
-
+require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
 const express = require("express");
 const path = require("path");
 const prisma = require("./prisma");

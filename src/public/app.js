@@ -28,7 +28,14 @@ const CATEGORY_META = {
 // ── Helpers ────────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
 function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function fmt(n){ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n); }
+function fmt(n){
+  return new Intl.NumberFormat('en-IN',{
+    style:'currency',
+    currency:'INR',
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }).format(n);
+}
 
 function fakeReviews(id){
   const seed = id.charCodeAt(0)+id.charCodeAt(id.length-1);
@@ -210,7 +217,7 @@ function buildCard(p){
         <span class="review-count">${rev.count.toLocaleString()}</span>
       </div>
       <div class="product-card__price-row">
-        <span class="price-symbol">$</span>
+        <span class="price-symbol">₹</span>
         <span class="price-whole">${whole}</span>
         <span class="price-fraction">${frac}</span>
       </div>
@@ -376,7 +383,7 @@ function renderCart(){
   cartItemCount.textContent=totalQty;
   cartSubtotal.textContent=fmt(subtotal);
 
-  // Savings: show 10% off for orders > $100
+  // Savings: show 10% off for orders > ₹100
   if(subtotal>100){
     const saving=subtotal*0.1;
     cartSavings.textContent=`-${fmt(saving)}`;
@@ -616,11 +623,8 @@ $('placeOrderBtn').addEventListener('click',async()=>{
   $('placeOrderBtn').disabled=true;
 
   await new Promise(r=>setTimeout(r,1800)); // simulate network
-
-  const email=$('bEmail').value;
-  const oid=orderId();
-  $('successEmail').textContent=email;
-  $('successOrderId').textContent=oid;
+const oid = orderId();
+$('successOrderId').textContent = oid;
 
   // Save order record for tracking
   const subtotal = cart.reduce((s,i)=>s+i.product.price*i.qty, 0);
